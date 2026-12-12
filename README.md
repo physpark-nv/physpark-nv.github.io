@@ -13,7 +13,7 @@ static/css/style.css      styles; the colour and font tokens are at the top
 static/css/katex.min.css  KaTeX styles, with its fonts in static/css/fonts
 static/js/main.js         video groups, tabs, the teaser and method builds, chart reveals
 static/fonts              Geist and Geist Mono (variable, Latin)
-static/img                method figure stages, link preview, icon
+static/img                method figure stages, frames of the overview figure, link preview, icon
 static/videos             one H.264 clip and one poster per tile
 ```
 

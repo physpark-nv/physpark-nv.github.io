@@ -165,14 +165,12 @@
     });
 
     let timers = [];
-    const rowGroups = rows.map((r) => groups.get(r));
     // The thought experiments are on screen from the start; the arrow, PhySpark and the three results follow once the
     // hub has come into view. "Replay" runs the whole build again from the first step.
     const run = (fromStart) => {
       timers.forEach(clearTimeout); timers = [];
       teaser.classList.remove('s2', 's3', 's4', 's5', 's6');
       if (fromStart) teaser.classList.remove('s1');
-      rowGroups.forEach((g) => { g.gate = false; g.update(); g.restart(); });
       counts.forEach((el) => { el.textContent = parseFloat(el.dataset.from).toFixed(2); });
       void teaser.offsetWidth;
       const at = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -181,16 +179,20 @@
       at(t0 + 150, () => teaser.classList.add('s2'));
       at(t0 + 850, () => teaser.classList.add('s3'));
       at(t0 + 1250, countUp);
-      [2350, 3350, 4350].forEach((ms, i) => {
-        at(t0 + ms, () => teaser.classList.add(`s${i + 4}`));
-        at(t0 + ms + 550, () => { rowGroups[i].gate = true; rowGroups[i].update(); });
-      });
+      [2350, 3450, 4550].forEach((ms, i) => at(t0 + ms, () => teaser.classList.add(`s${i + 4}`)));   // each row brings in its four frames
     };
     if (anim) {
-      rowGroups.forEach((g) => { g.gate = false; });
       requestAnimationFrame(() => teaser.classList.add('s1'));
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); run(false); } }, { threshold: 0.4 });
-      io.observe(hub);
+      const once = (el, th, fn) => {
+        const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: th });
+        io.observe(el);
+      };
+      if (matchMedia('(max-width: 1020px)').matches) {
+        // narrow screens: the results sit below the hub, so each part appears when it scrolls into view
+        counts.forEach((el) => { el.textContent = parseFloat(el.dataset.from).toFixed(2); });
+        once(hub, 0.3, () => { teaser.classList.add('s2'); setTimeout(() => teaser.classList.add('s3'), 450); setTimeout(countUp, 900); });
+        rows.forEach((r, i) => once(r, 0.25, () => teaser.classList.add(`s${i + 4}`)));
+      } else once(hub, 0.4, () => run(false));
       const rp = $('#replay');
       if (rp) rp.addEventListener('click', () => run(true));
     }
