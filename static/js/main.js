@@ -42,7 +42,6 @@
     constructor(el) {
       this.el = el;
       this.videos = $$('video', el);
-      this.free = el.dataset.vgroup === 'free';           // tiles that need not be in step (the teaser's bubbles)
       this.gate = el.dataset.gate !== 'closed';
       this.visible = false; this.userPaused = false; this.loaded = false; this.started = false; this.timer = 0;
       this.btn = $('.vg-btn', el);
@@ -66,13 +65,13 @@
     async play() {
       this.load();
       if (!this.started) {
-        if (!this.free) await Promise.all(this.videos.map(ready));
+        await Promise.all(this.videos.map(ready));
         if (!this.wanted) return;
         this.started = true;
-        if (!this.free) this.videos.forEach((v) => { try { v.currentTime = 0; } catch (_) { /* not seekable yet */ } });
+        this.videos.forEach((v) => { try { v.currentTime = 0; } catch (_) { /* not seekable yet */ } });
       }
       this.videos.forEach((v) => { const p = v.play(); if (p) p.catch(() => {}); });
-      if (!this.free && this.videos.length > 1 && !this.timer) this.timer = setInterval(() => this.sync(), 400);
+      if (this.videos.length > 1 && !this.timer) this.timer = setInterval(() => this.sync(), 400);
     }
     pause() {
       this.videos.forEach((v) => v.pause());
@@ -169,10 +168,12 @@
     // hub has come into view. "Replay" runs the whole build again from the first step.
     const run = (fromStart) => {
       timers.forEach(clearTimeout); timers = [];
+      teaser.classList.add('rst');                             // back to the start at once, without the delayed transitions
       teaser.classList.remove('s2', 's3', 's4', 's5', 's6');
       if (fromStart) teaser.classList.remove('s1');
       counts.forEach((el) => { el.textContent = parseFloat(el.dataset.from).toFixed(2); });
       void teaser.offsetWidth;
+      teaser.classList.remove('rst');
       const at = (ms, fn) => timers.push(setTimeout(fn, ms));
       const t0 = fromStart ? 1150 : 0;
       if (fromStart) at(120, () => teaser.classList.add('s1'));
@@ -233,7 +234,7 @@
   const place = (el) => {
     tip.textContent = el.dataset.tip;
     tip.classList.add('on');
-    const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    const r = (el.querySelector('[data-tip-anchor]') || el).getBoundingClientRect(), t = tip.getBoundingClientRect();
     let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8;
     x = Math.max(8, Math.min(innerWidth - t.width - 8, x));
     if (y < 8) y = r.bottom + 8;

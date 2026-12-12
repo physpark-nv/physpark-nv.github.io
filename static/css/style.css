@@ -129,9 +129,10 @@ h3 { font-size: clamp(20px, 2.1vw, 24px); font-weight: 620; }
   box-shadow: 0 0 0 1px rgba(20, 24, 31, .09), 0 10px 22px -8px rgba(20, 24, 31, .32); animation: bob 7s ease-in-out infinite; animation-delay: var(--ph, 0s); }
 .bub video, .bub img { width: 100%; height: 100%; object-fit: cover; }
 .bub svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bub svg path { fill: none; stroke: #F28A2E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.bub svg path.halo { stroke: rgba(255, 255, 255, .75); stroke-width: 4.5; }
-.bub svg path.hd { fill: #F28A2E; stroke: rgba(255, 255, 255, .8); stroke-width: 1; }
+.bub svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bub svg path.halo { stroke: rgba(255, 255, 255, .5); }
+.bub svg path.hd { fill: #F2541B; stroke: #fff; }
+.bub svg circle { stroke: #fff; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
 .conn { display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--orange); }
@@ -210,15 +211,20 @@ h3 { font-size: clamp(20px, 2.1vw, 24px); font-weight: 620; }
 .js.anim .teaser.s1 [data-s="1"], .js.anim .teaser.s2 [data-s="2"], .js.anim .teaser.s3 [data-s="3"], .js.anim .teaser.s4 [data-s="4"],
 .js.anim .teaser.s5 [data-s="5"], .js.anim .teaser.s6 [data-s="6"] { opacity: 1; }
 .js.anim .teaser.s1 .bub[data-s="1"] { transform: translateY(-50%) scale(1); }
+.js.anim .teaser .bub svg > * { opacity: 0; transition: opacity .28s ease; transition-delay: calc(var(--dl, 0s) + .5s + var(--k, 0) * .8s); }
+.js.anim .teaser .bub svg > .halo { stroke-dasharray: 1; stroke-dashoffset: 1; transition: opacity .05s linear, stroke-dashoffset .8s linear; transition-delay: calc(var(--dl, 0s) + .5s); }
+.js.anim .teaser.s1 .bub svg > * { opacity: 1; }
+.js.anim .teaser.s1 .bub svg > .halo { stroke-dashoffset: 0; }
+.teaser.rst, .teaser.rst * { transition: none !important; }
 .js.anim .teaser.s3 .hub[data-s="3"], .js.anim .teaser.s4 .t-row[data-s="4"], .js.anim .teaser.s5 .t-row[data-s="5"], .js.anim .teaser.s6 .t-row[data-s="6"] { transform: none; }
 .js.anim .teaser.s2 .conn[data-s="2"] i, .js.anim .teaser.s2 .conn[data-s="2"] svg { opacity: var(--o, 1); }
 .js.anim .teaser.s2 .conn i:nth-child(1) { --o: .55; transition-delay: 0s; }
 .js.anim .teaser.s2 .conn i:nth-child(2) { --o: .78; transition-delay: .14s; }
 .js.anim .teaser.s2 .conn i:nth-child(3) { transition-delay: .28s; }
 .js.anim .teaser.s2 .conn svg { transition-delay: .42s; }
-.js.anim .fan path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s ease; }
-.js.anim .fan path.hd { transition-delay: .5s; transition-duration: .2s; }
-.js.anim .teaser.s4 .fan .a1, .js.anim .teaser.s5 .fan .a2, .js.anim .teaser.s6 .fan .a3 { stroke-dashoffset: 0; }
+.js.anim .fan path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .6s ease, opacity .01s linear; }   /* hidden until drawn: a round cap would show as a dot */
+.js.anim .fan path.hd { transition-delay: .5s; transition-duration: .2s, .01s; }
+.js.anim .teaser.s4 .fan .a1, .js.anim .teaser.s5 .fan .a2, .js.anim .teaser.s6 .fan .a3 { stroke-dashoffset: 0; opacity: 1; }
 .js.anim .teaser .t-row[data-s] { transition-delay: .45s; }
 .js.anim .teaser .t-row .still { opacity: 0; transform: translateY(8px) scale(.96); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(.6s + var(--j, 0) * .13s); }
 .js.anim .teaser.s4 .t-row[data-s="4"] .still, .js.anim .teaser.s5 .t-row[data-s="5"] .still, .js.anim .teaser.s6 .t-row[data-s="6"] .still { opacity: 1; transform: none; }
@@ -456,8 +462,6 @@ table.res tbody td:first-child { font-weight: 520; color: var(--ink); }
 .two { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(10px, 1.4vw, 16px); align-items: start; }
 .two.rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 .two.frz { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: stretch; }
-.two.frz .db, .two.frz .db-axis { grid-template-columns: 138px minmax(0, 1fr) 40px; column-gap: 10px; }
-.two.frz .db .t, .two.frz .db-axis .t { margin: 0 34px 0 14px; }
 .two.frz > .card { display: flex; flex-direction: column; }
 .frz-lead { font-size: 15px; color: var(--ink-2); max-width: 80ch; }
 .flow { display: flex; align-items: center; justify-content: center; gap: 6px; margin: auto 0; padding: 18px 0 6px; font-size: 13px; line-height: 1.3; color: var(--ink-2); }
@@ -479,8 +483,33 @@ table.res tbody td:first-child { font-weight: 520; color: var(--ink); }
 .fl-box.frozen .lb { color: var(--blue); }
 .fl-box.train { border-color: #DDA884; background: #FDF6F0; }
 .fl-box.train .lb { color: var(--rust); }
-.facts.row.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.facts.row.c3 .fact b { font-size: clamp(17px, 1.55vw, 20px); }
+.facts.one .fact { grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
+.facts.one .fact b { font-size: clamp(18px, 1.7vw, 21px); }
+.curve { flex: 1 1 auto; display: flex; flex-direction: column; margin-top: 6px; }
+.cv-plot { position: relative; flex: 1 1 auto; min-height: 232px; margin: 16px 46px 0 30px; }
+.cv-plot .gl { position: absolute; left: 0; right: -8px; height: 0; border-top: 1px solid var(--hair); }
+.cv-plot .gl:first-child { border-top-color: var(--edge); }
+.cv-plot .gl i { position: absolute; left: -30px; top: -8px; width: 24px; text-align: right; font-style: normal; font-size: 11px; line-height: 16px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.cv-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cv-plot svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cv-plot svg path.a { stroke: #AEB4BF; stroke-width: 2.25; }
+.cv-plot svg path.b { stroke: var(--orange); stroke-width: 3; }
+.cv-col { position: absolute; left: var(--x); top: 0; bottom: 0; width: 28px; margin-left: -14px; outline-offset: 2px; border-radius: 6px; }
+.cv-col::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--faint); opacity: 0; transition: opacity .12s; }
+.cv-col:hover::before, .cv-col:focus-visible::before { opacity: .8; }
+.cv-col i { position: absolute; left: 50%; width: 10px; height: 10px; margin: 0 0 -5px -5px; border-radius: 50%; box-sizing: border-box; box-shadow: 0 0 0 2px #fff; transition: transform .12s; }
+.cv-col i.a { bottom: var(--a); background: #fff; border: 2.25px solid #9CA3AF; }
+.cv-col i.b { bottom: var(--b); background: var(--orange); }
+.cv-col:hover i, .cv-col:focus-visible i { transform: scale(1.35); }
+.cv-end { position: absolute; left: calc(100% + 11px); margin-bottom: -9px; font-size: 13.5px; line-height: 18px; font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 520; }
+.cv-end.b { font-size: 15px; font-weight: 720; color: var(--ink); }
+.cv-x { position: relative; height: 18px; margin: 6px 46px 0 30px; font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.cv-x i { position: absolute; top: 0; transform: translateX(-50%); font-style: normal; }
+.cv-xl { margin: 2px 46px 0 30px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.js.anim .cv-plot svg { clip-path: inset(-10px 100% -10px -10px); transition: clip-path 1.3s cubic-bezier(.4, .1, .3, 1) .25s; }
+.js.anim .in .cv-plot svg { clip-path: inset(-10px -10px -10px -10px); }
+.js.anim .cv-col i, .js.anim .cv-end { opacity: 0; transition: opacity .3s ease, transform .12s; transition-delay: calc(.3s + var(--i, 9) * .12s), 0s; }
+.js.anim .in .cv-col i, .js.anim .in .cv-end { opacity: 1; }
 .acc { display: grid; gap: clamp(10px, 1.4vw, 16px); }
 .accs { padding: 18px 20px; }
 .accs h4 { font-size: 15.5px; font-weight: 620; }
@@ -647,7 +676,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .sar.a3 { display: none; }
   .bib pre { padding-right: 0; padding-top: 40px; }
   .db-axis .m-hide { display: none; }
-  .facts.row, .facts.row.c3 { grid-template-columns: minmax(0, 1fr); }
+  .facts.row { grid-template-columns: minmax(0, 1fr); }
   .flow { flex-direction: column; gap: 6px; }
   .fl-io, .fl-io.out { text-align: center; }
   .fl-box { flex: none; width: 100%; max-width: 250px; }
