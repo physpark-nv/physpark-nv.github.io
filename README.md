@@ -9,6 +9,7 @@ The site is static: one page, no build step on GitHub (`.nojekyll`).
 
 ```
 index.html                the page (equations are pre-rendered KaTeX markup)
+sitemap.xml, robots.txt   for search engines; index.html carries the Google Search Console verification tag
 static/css/style.css      styles; the colour and font tokens are at the top
 static/css/katex.min.css  KaTeX styles, with its fonts in static/css/fonts
 static/js/main.js         video groups, tabs, the teaser and method builds, chart reveals
